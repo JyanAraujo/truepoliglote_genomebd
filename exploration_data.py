@@ -62,6 +62,12 @@ print("nomes unicos meta:", sorted(set_meta - set_graph)[:5]) #os diferntes tem 
 #depois de modificar a chamada do grafo, conferir se a ordem é a mesma
 
 if names_graph == names_meta:
-    print('Igual')
+    print('Igual') #esta na mesma ordem
 else:
     print('nao igual')
+
+
+#entao podemos utilizar os links em metadados para puxar 
+#os genomas de cada folha presente em grafo
+#ou seja, podemos definir names_graph e names_meta como chave primaria
+#para os 3 modelos do banco de dados: "id_genoma"

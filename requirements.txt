@@ -1,0 +1,9 @@
+psycopg[binary]
+redis
+neo4j
+python-dotenv
+biopython
+dendropy
+pandas
+faker
+networkx

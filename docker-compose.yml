@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: genomica_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7
+    container_name: genomica_redis
+    # appendonly = persistência em disco (AOF), senão o Redis esquece tudo ao reiniciar
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redisdata:/data
+    restart: unless-stopped
+
+  neo4j:
+    image: neo4j:5-community
+    container_name: genomica_neo4j
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD}
+    ports:
+      - "127.0.0.1:7474:7474"   # Neo4j Browser (interface web)
+      - "127.0.0.1:7687:7687"   # Bolt (o driver Python usa essa)
+    volumes:
+      - neo4jdata:/data
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
+  neo4jdata:

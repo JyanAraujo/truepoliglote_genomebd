@@ -1,0 +1,8 @@
+#config locais
+.env 
+_.env.example
+docker-compose
+requirements
+.venv
+.git
+
